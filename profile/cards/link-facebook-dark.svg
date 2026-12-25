@@ -2,18 +2,20 @@
 <title>Facebook</title><style>@font-face{font-family:JBlatin;src:url(data:font/woff2;base64,d09GMgABAAAAAAQUABAAAAAAB8wAAAO7AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiAbHhwoBmA/U1RBVEwAVBEICoRchAoLEgABNgIkAxIEIAWEKAcgDAcbUgZRVFF6yH4e2MbUh4oggWF0AHEQ1tkyrg1wFgq5Yst3eA7qYb82+85EQrx0yaDhoWiqYqWSTRMlQNOQfkR+0PN7SdtDciBTMmj9jahQ/skciWH71nqaJB4+b+9vJREkiXXdgEdpEnaXxolEHsPW/wC7sIcupz+m8BZ9e+O3b8xt2eK1gbI4j8f2zhsWUNhz9JpYINKi3kCnwjndEQgDABEfEeJ4ULkAQbYSyodh3ID//wCA6VoE1TruZNemYRQAZ5U7bYTDA3vXEmAxOqydJsbAENDI5eTCCsCzQso/rY3iL8WKOsg32InN9gp1CiJ+BtJQ0IbeR3QtAuxebBKJIWlyLmIRBwABA2iUA/1YBYABF0iTEUiTGwPC/IzbBE+UIHXBBHvS5m656YqLSRMX4QHHAPgBxAEh8IKcDG5x3NhojM5PlVAuWi0GI8loyBMhzLlFelBwuAPZ1YnjyK4W7HDdFKyzEz/SDglDsOU72wqPdCLIUx6eZhZn21IMMAUO+fiSXZEDCLUayEJNUNs7jkb6TAF2/cmG+3Oz8bY2oNgOwq9043S9ypBdHdjhNrCOK3AUL8KLS7BCDJCNktqFL1rc+1rI7jEIOjM4gUKuOCMzWlx+SbtylXbli6z4MP/6ojJuFVewMSaOG28r8yzPtQQshO/CspFLlp2E3OFMVoCMTo4lepLX0B1To2R2gM7jpeorVby0oUL/znLS8k6vfWA6aXoAygAT1hiqyZOUoWq5EsNviKAlSeKp1vjPdMr036h9SiTRkg0RWB6gBZ2+ynWS1Fc6OZrhdcGzSS6fsDdalCelBO7ekDuTnmezkhazjbRP/QrWe5Kn2FN9mx8MfTxz6+lP7GdY/Ayv1VeRxyl9Ja9lDqJK6jipr3o4XWl8Zz5ueWs01FqOm+sAgAAwg/zb+MtHqkbbvg+Tyd4DeGu5f9m9vKfpy28Wa+/YRv4GLwMg/AGfVYBq+RkQjV337ypVzCZfpkxFMiHA75TfOS82mIuBkD0uGgLAvfedk6FXnIk641xGaobdMOdRVMh69RF1grCmC3vwLBzDg782DgaWSFJYaX5rsZJieBlEgph1UoqIYiKi1goQrUVZjRWTtkYGSZpkJT5UqMLQGiPw7hwaBA019bo8VgEUKz841x5xFyWxVlN458TSOY00SY1NVltQnkND1cfnyL9BYi+8tmVbTRIn4mm3kdZZK0qyGsuxhOd5a9VYw0JJKSIG/JB1OASeJEUpYVql7cWlZBpl/5s0AKm8jv99kx8C) format('woff2')}
 text{font-family:JBlatin,JBlatin-ext,JBvietnamese,JBcyrillic,JBgreek,monospace}
 @media (prefers-reduced-motion:no-preference){
-  .a{transform-box:fill-box;transform-origin:center;animation:pop 12s var(--d) infinite both}
+  .a{transform-box:fill-box;transform-origin:center;animation:pop 12s var(--d) both}
+  .flight{animation:fly 3s ease-in-out infinite alternate}
+  @keyframes fly{to{transform:translate(16px,-12px)}}
   .flip{animation-name:flip}
   .fall{animation-name:fall}
   .line{animation-name:line;transform-origin:top}
   .shine{animation-name:shine}
   .hot{animation-name:hot}
-  @keyframes pop{0%,83%,100%{opacity:0;transform:scale(.4)}2%{transform:scale(1.07)}3%,80%{opacity:1;transform:none}}
-  @keyframes flip{0%,83%,100%{opacity:0;transform:perspective(500px) rotateY(90deg)}4%,80%{opacity:1;transform:none}}
-  @keyframes fall{0%,83%,100%{opacity:0;transform:translateY(-38px)}3%,80%{opacity:1;transform:none}}
-  @keyframes line{0%,83%,100%{transform:scaleY(0)}12%,80%{transform:none}}
-  @keyframes shine{0%,83%,100%{opacity:0;transform:scale(.4)}3%,80%{opacity:1;transform:none}14%,20%{filter:brightness(1)}17%{filter:brightness(1.75)}}
-  @keyframes hot{0%,83%,100%{opacity:0}2%,80%{opacity:1}3%{filter:brightness(1.8)}7%{filter:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.4)}2%{transform:scale(1.07)}3%,100%{opacity:1;transform:none}}
+  @keyframes flip{0%{opacity:0;transform:perspective(500px) rotateY(90deg)}4%,100%{opacity:1;transform:none}}
+  @keyframes fall{0%{opacity:0;transform:translateY(-38px)}3%,100%{opacity:1;transform:none}}
+  @keyframes line{0%{transform:scaleY(0)}12%,100%{transform:none}}
+  @keyframes shine{0%{opacity:0;transform:scale(.4)}3%,100%{opacity:1;transform:none}14%,20%{filter:brightness(1)}17%{filter:brightness(1.75)}}
+  @keyframes hot{0%{opacity:0}2%,100%{opacity:1}3%{filter:brightness(1.8)}7%{filter:none}}
 }</style>
-<rect x="1" y="1" width="292" height="90" rx="22" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
-<g class="a flip" style="--d:160ms"><svg x="38" y="25" width="42" height="42" viewBox="0 0 24 24"><path fill="#FF5A5E" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></g><text x="103" y="55" font-size="26" text-anchor="start" fill="#FBF3EC">Facebook</text></svg>
+<rect x="1" y="1" width="292" height="90" rx="22" fill="#15132E" stroke="#393354" stroke-width="2"/>
+<g class="a flip" style="--d:160ms"><svg x="38" y="25" width="42" height="42" viewBox="0 0 24 24"><path fill="#FFD65B" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></g><text x="103" y="55" font-size="26" text-anchor="start" fill="#FFF5DE">Facebook</text></svg>

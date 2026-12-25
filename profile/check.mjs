@@ -17,7 +17,7 @@ for (const name of files) {
   assert.match(svg, /^<svg /)
   assert.match(svg, /data:font\/woff2;base64,/)
   assert.match(svg, /prefers-reduced-motion:no-preference/)
-  assert.doesNotMatch(svg, /NaN|undefined|Infinity|:hover|@import|url\((?!data:)/)
+  assert.doesNotMatch(svg, /NaN|undefined|Infinity|:hover|@import|url\((?!data:|#(?:sky|frame)\))/, name)
   assert(html.includes('profile/cards/' + name), name)
 }
 const images = [

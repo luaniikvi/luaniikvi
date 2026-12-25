@@ -49,24 +49,26 @@ async function embed(chars) {
 }
 
 const themes = {
-  light: ['#FBF3EC', '#EAD3CC', '#1E0B0C', '#7A5E5A', '#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'],
-  dark: ['#140A0B', '#2E1A1C', '#FBF3EC', '#A98F8B', '#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
+  light: ['#FFF6E4', '#E2C8BA', '#241C45', '#625478', '#F5E5D9', '#FFC2A2', '#FD8B7B', '#E24356', '#92234F'],
+  dark: ['#15132E', '#393354', '#FFF5DE', '#C3B5DE', '#252144', '#51336A', '#A74C80', '#FF6969', '#FFD65B'],
 }
 const motion = `
 text{font-family:JBlatin,JBlatin-ext,JBvietnamese,JBcyrillic,JBgreek,monospace}
 @media (prefers-reduced-motion:no-preference){
-  .a{transform-box:fill-box;transform-origin:center;animation:pop 12s var(--d) infinite both}
+  .a{transform-box:fill-box;transform-origin:center;animation:pop 12s var(--d) both}
+  .flight{animation:fly 3s ease-in-out infinite alternate}
+  @keyframes fly{to{transform:translate(16px,-12px)}}
   .flip{animation-name:flip}
   .fall{animation-name:fall}
   .line{animation-name:line;transform-origin:top}
   .shine{animation-name:shine}
   .hot{animation-name:hot}
-  @keyframes pop{0%,83%,100%{opacity:0;transform:scale(.4)}2%{transform:scale(1.07)}3%,80%{opacity:1;transform:none}}
-  @keyframes flip{0%,83%,100%{opacity:0;transform:perspective(500px) rotateY(90deg)}4%,80%{opacity:1;transform:none}}
-  @keyframes fall{0%,83%,100%{opacity:0;transform:translateY(-38px)}3%,80%{opacity:1;transform:none}}
-  @keyframes line{0%,83%,100%{transform:scaleY(0)}12%,80%{transform:none}}
-  @keyframes shine{0%,83%,100%{opacity:0;transform:scale(.4)}3%,80%{opacity:1;transform:none}14%,20%{filter:brightness(1)}17%{filter:brightness(1.75)}}
-  @keyframes hot{0%,83%,100%{opacity:0}2%,80%{opacity:1}3%{filter:brightness(1.8)}7%{filter:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.4)}2%{transform:scale(1.07)}3%,100%{opacity:1;transform:none}}
+  @keyframes flip{0%{opacity:0;transform:perspective(500px) rotateY(90deg)}4%,100%{opacity:1;transform:none}}
+  @keyframes fall{0%{opacity:0;transform:translateY(-38px)}3%,100%{opacity:1;transform:none}}
+  @keyframes line{0%{transform:scaleY(0)}12%,100%{transform:none}}
+  @keyframes shine{0%{opacity:0;transform:scale(.4)}3%,100%{opacity:1;transform:none}14%,20%{filter:brightness(1)}17%{filter:brightness(1.75)}}
+  @keyframes hot{0%{opacity:0}2%,100%{opacity:1}3%{filter:brightness(1.8)}7%{filter:none}}
 }`
 const rows = []
 for (const [theme, palette] of Object.entries(themes)) {
@@ -124,9 +126,7 @@ ${body}</svg>\n`
     return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 24 24"><path ${path}/></svg>`
   }
 
-  const shades = dark
-    ? ['#400B10', '#701017', '#A21118', red, accent, '#FF938B', '#FFCEC2']
-    : ['#40070A', '#73080D', accent, red, '#F45F58', mid, low]
+  const shades = ['#24172E', '#472341', '#77405B', '#B35367', '#F77E6A', '#FFB58D', '#FFE5BB']
   const face = each(portraitGrid ** 2, (i) => {
     const [r, g, b, a] = portrait.subarray(i * 4, i * 4 + 4)
     const tone = Math.max(0, Math.min(6, Math.floor((0.3 * r + 0.6 * g + 0.1 * b - 18) / 24)))
@@ -156,17 +156,35 @@ ${body}</svg>\n`
     if (!column || y < 2 || y > 8 || !lit(column.letter, column.x, y - 2)) return base
     return base + sq(left, top, step - 2.5, accent, 320 + (1150 * x) / cols, 'shine')
   })
+  const harbor = `<defs><linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="${dark ? '#292058' : '#88D9FF'}"/><stop offset="1" stop-color="${dark ? '#EF7794' : '#FFCC9D'}"/>
+    </linearGradient><clipPath id="frame"><rect x="2" y="2" width="1276" height="500" rx="21"/></clipPath></defs>
+    <g clip-path="url(#frame)">` +
+    rect(2, 2, 1276, 500, 'url(#sky)', 0) +
+    each(110, i => sq(10 + (i * 397) % 1260, 8 + (i * i * 41) % 450, i%3+2, '#FFF7CE')) +
+    '<circle cx="815" cy="470" r="54" fill="#FFED9D"/>' +
+    each(2, j => each(52, i => {
+      const x = i * 25 + j * 10 - 12
+      const h = Math.round((1 + Math.sin(i * 74 + j)) * (12 + 21 * Math.abs(x - 815)/815)) + 30 - j * 18
+      return rect(x, 505-h, 27, h, j ? '#241F48' : '#724777', 0) +
+        each(Math.floor(h/10), k => rect(x + 3 + k%3 * 7, 510-h+k*9, 4, 4, k%2 ? '#FFC26D' : '#8FD6FF', 0))
+    })) + '</g>'
   row(
     await card(
       'header',
       1280,
-      420,
-      [config.name, config.role, config.location].join(' • '),
-      face +
+      504,
+      [config.name, config.role, config.location, 'Open interactive profile and play Star Dash'].join(' • '),
+      harbor + rect(24,21,379,379,'#FFF3D8',6) + face +
+        rect(425,26,822,222,bg,12) +
         grid +
-        txt(435, 303, config.role, 41, ink, 'start', 797) +
-        sq(436, 342, 18, red, 1150) +
-        txt(470, 361, config.location, 27, muted, 'start', 740),
+        txt(435, 307, config.role + '  /  ' + config.location, 36, dark ? '#FFF7DF' : '#211836') +
+        '<g class="flight">' +
+        rect(435,340,445,64,'#211836',8) + rect(435,333,445,64,'#FFD65B',8) +
+        '<path fill="#211836" d="M462 350v30l25-15Z"/>' +
+        txt(503,375,'Open profile + play',30,'#211836') + '</g>' +
+        txt(1225,374,'♥ ♥ ♥',43,'#A11C4B','end'),
+      'https://' + config.username + '.github.io/' + config.username + '/',
     ),
   )
 

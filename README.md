@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="luaniikvi • IT worker • Vietnam"></picture>
+<a href="https://luaniikvi.github.io/luaniikvi/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="luaniikvi • IT worker • Vietnam • Open interactive profile and play Star Dash"></picture></a>
 </p>
 
 <p align="center">

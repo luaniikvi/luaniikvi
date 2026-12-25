@@ -3,6 +3,7 @@ const sky = $('#sky'),
   ctx = sky.getContext('2d'),
   modal = $('dialog')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const trail = []
 let stopped = reduced.matches,
   night,
   width,
@@ -220,6 +221,18 @@ function draw() {
     ctx.fillRect(x - i, y + 9 + Math.round(2 * Math.sin(t * 6 + i * 0.4)), 1, 2)
   }
   sprite(ctx, cat, x, y, fur)
+  while (trail.length && t - trail[0].time > 0.65) trail.shift()
+  for (const particle of trail) {
+    const age = t - particle.time
+    const size = Math.ceil(3 - age * 4)
+    ctx.fillStyle = particle.color
+    ctx.fillRect(
+      Math.round(particle.x + particle.dx * age),
+      Math.round(particle.y + particle.dy * age + 52 * age ** 2),
+      size,
+      size,
+    )
+  }
   for (let i = 0; i < 32; i++) {
     ctx.fillStyle = i % 2 ? '#ff9da6' : '#fff3c0'
     const px = (r() * width + t * 8 + pointerX * 10 + width) % width,
@@ -258,8 +271,27 @@ setInterval(clock, 10000)
 syncTheme()
 new ResizeObserver(paint).observe(sky)
 const photo = $('figure')
+function scatter(e, count) {
+  const box = sky.getBoundingClientRect()
+  const colors = ['#ff6959', '#ffcb35', '#fff6da', '#9b78ff']
+  for (let i = 0; i < count; i++) {
+    trail.push({
+      x: ((e.clientX - box.left) * width) / box.width,
+      y: ((e.clientY - box.top) * height) / box.height,
+      dx: (Math.random() - 0.5) * (count > 1 ? 165 : 32),
+      dy: -Math.random() * (count > 1 ? 95 : 32),
+      time: sceneTime,
+      color: colors[Math.floor(Math.random() * colors.length)],
+    })
+  }
+  if (trail.length > 140) trail.splice(0, trail.length - 140)
+}
+$('header').onpointerdown = (e) => {
+  if (!stopped && !e.target.closest('button,a')) scatter(e, 42)
+}
 $('header').onpointermove = (e) => {
   if (stopped || e.pointerType === 'touch') return
+  scatter(e, 1)
   pointerX = (2 * e.clientX) / innerWidth - 1
   pointerY = (2 * e.clientY) / innerHeight - 1
   gsap.to(photo, {
@@ -279,7 +311,7 @@ function motion() {
   $('#motion').textContent = stopped ? '▶' : 'Ⅱ'
   $('#motion').setAttribute('aria-label', stopped ? 'Resume scene' : 'Pause scene')
   if (stopped) {
-    gsap.killTweensOf(photo)
+    gsap.getTweensOf(photo).forEach((tween) => tween.progress(1))
     $('header').onpointerleave()
   }
 }
