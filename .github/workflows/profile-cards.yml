@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - 'my-avatar.svg'
+      - '.github/workflows/profile-cards.yml'
       - 'profile/**'
       - '!profile/cards/**'
 permissions:
@@ -26,8 +27,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm run render
       - run: npm run check
+      - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            profile/snake/light.svg?color_snake=#241C45&color_dots=#F5E5D9,#FFC2A2,#FD8B7B,#E24356,#92234F
+            profile/snake/dark.svg?palette=github-dark&color_snake=#FFD65B&color_dots=#252144,#51336A,#A74C80,#FF6969,#FFB58D
       - run: |
-          git add README.md profile/cards
+          git add README.md profile/cards profile/snake
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -375,6 +375,7 @@ ${body}</svg>\n`
     ),
   )
 
+  row({ id: 'snake', width: 100, alt: 'Snake eating my GitHub contributions' })
   row(
     await card(
       'projects',
@@ -464,7 +465,8 @@ const readme = rows
       '<p align="center">\n' +
       items
         .map(({ id, alt, url, width }) => {
-          const picture = `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${id}-dark.svg"><img src="profile/cards/${id}-light.svg" width="${width}%" alt="${xml(alt)}"></picture>`
+          const prefix = id === 'snake' ? 'profile/snake/' : `profile/cards/${id}-`
+          const picture = `<picture><source media="(prefers-color-scheme: dark)" srcset="${prefix}dark.svg"><img src="${prefix}light.svg" width="${width}%" alt="${xml(alt)}"></picture>`
           return url ? `<a href="${xml(url)}">${picture}</a>` : picture
         })
         .join('\n') +
