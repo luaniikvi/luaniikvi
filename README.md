@@ -1,5 +1,9 @@
 <p align="center">
-<a href="https://luaniikvi.github.io/luaniikvi/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="luaniikvi • IT worker • Vietnam • Open interactive profile and play Star Dash"></picture></a>
+<a href="https://luaniikvi.github.io/luaniikvi/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="luaniikvi • IT worker • Vietnam • Open interactive profile"></picture></a>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/cat-maze-dark.svg"><img src="profile/cards/cat-maze-light.svg" width="100%" alt="Pixel Harbor cat collecting GitHub contributions in a maze (Sample data)"></picture>
 </p>
 
 <p align="center">

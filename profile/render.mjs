@@ -5,6 +5,7 @@ import * as icons from 'simple-icons'
 import subsetFont from 'subset-font'
 import { sampleData, streaks, percentages } from './metrics.mjs'
 import { lit } from './pixels.mjs'
+import { maze } from './maze.mjs'
 
 const file = (path) => new URL(path, import.meta.url)
 const config = JSON.parse(await readFile(file('config.json')))
@@ -175,17 +176,29 @@ ${body}</svg>\n`
       'header',
       1280,
       504,
-      [config.name, config.role, config.location, 'Open interactive profile and play Star Dash'].join(' • '),
+      [config.name, config.role, config.location, 'Open interactive profile'].join(' • '),
       harbor + rect(24,21,379,379,'#FFF3D8',6) + face +
         rect(425,26,822,222,bg,12) +
         grid +
         txt(435, 307, config.role + '  /  ' + config.location, 36, dark ? '#FFF7DF' : '#211836') +
         '<g class="flight">' +
-        rect(435,340,445,64,'#211836',8) + rect(435,333,445,64,'#FFD65B',8) +
-        '<path fill="#211836" d="M462 350v30l25-15Z"/>' +
-        txt(503,375,'Open profile + play',30,'#211836') + '</g>' +
+        rect(435,340,314,64,'#211836',8) + rect(435,333,314,64,'#FFD65B',8) +
+        '<path fill="#211836" d="M462 350h25v25h-5v-16l-19 19-4-4 19-19h-16Z"/>' +
+        txt(503,375,'Open profile',30,'#211836') + '</g>' +
         txt(1225,374,'♥ ♥ ♥',43,'#A11C4B','end'),
       'https://' + config.username + '.github.io/' + config.username + '/',
+    ),
+  )
+
+  row(
+    await card(
+      'cat-maze',
+      1280,
+      222,
+      'Pixel Harbor cat collecting GitHub contributions in a maze',
+      maze(data.calendar.weeks, levels, dark ? '#8268BC' : '#9378AA'),
+      null,
+      true,
     ),
   )
 

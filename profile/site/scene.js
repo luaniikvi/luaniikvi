@@ -1,7 +1,6 @@
 ﻿const $ = (s) => document.querySelector(s)
 const sky = $('#sky'),
-  ctx = sky.getContext('2d'),
-  modal = $('dialog')
+  ctx = sky.getContext('2d')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const trail = []
 let stopped = reduced.matches,
@@ -311,7 +310,7 @@ let visible = true
 new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(sky)
 let lastDraw = 0
 gsap.ticker.add((time) => {
-  if (visible && !stopped && !modal.open && time - lastDraw >= 1 / 32) {
+  if (visible && !stopped && time - lastDraw >= 1 / 32) {
     sceneTime += Math.min(0.06, time - lastDraw)
     lastDraw = time
     draw()
