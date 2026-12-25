@@ -3,10 +3,6 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/cat-maze-dark.svg"><img src="profile/cards/cat-maze-light.svg" width="100%" alt="Pixel Harbor cat collecting GitHub contributions in a maze"></picture>
-</p>
-
-<p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="build: turn my GitHub profile into animated SVGs — Dec 2026. feat: work on AndroidMessageApp with Java and MVVM — Dec 2026. feat: build a calculator for Android — Nov 2026. init: publish my first C++ repo, ute — Dec 2024"></picture>
 </p>
 
