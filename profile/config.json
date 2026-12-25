@@ -1,0 +1,90 @@
+{
+  "username": "luaniikvi",
+  "name": "luaniikvi",
+  "photo": "portrait.png",
+  "role": "IT worker",
+  "location": "Vietnam",
+  "about": [
+    [
+      "build: turn my GitHub profile into animated SVGs",
+      "Dec 2026"
+    ],
+    [
+      "feat: work on AndroidMessageApp with Java and MVVM",
+      "Dec 2026"
+    ],
+    [
+      "feat: build a calculator for Android",
+      "Nov 2026"
+    ],
+    [
+      "init: publish my first C++ repo, ute",
+      "Dec 2024"
+    ]
+  ],
+  "stack": [
+    "Java",
+    "Android",
+    "Gradle",
+    "Python",
+    "C++",
+    "MQTT",
+    "MySQL",
+    "Git",
+    "TypeScript",
+    "JavaScript",
+    "React",
+    "Vue.js",
+    "Vite",
+    "Tailwind CSS",
+    "Node.js",
+    "Express"
+  ],
+  "projects": [
+    {
+      "name": "AndroidMessageApp",
+      "url": "https://github.com/luaniikvi/AndroidMessageApp",
+      "description": "An Android messaging app built with LiveData and ViewBinding.",
+      "language": "Java",
+      "tags": [
+        "Android",
+        "MVVM"
+      ]
+    },
+    {
+      "name": "air-quality-valuation",
+      "url": "https://github.com/luaniikvi/air-quality-valuation",
+      "description": "A dashboard that charts air quality readings from MQTT sensors.",
+      "language": "TypeScript",
+      "tags": [
+        "React",
+        "Chart.js",
+        "MQTT"
+      ]
+    },
+    {
+      "name": "HTN",
+      "url": "https://github.com/luaniikvi/HTN",
+      "description": "A smart door lock that recognizes faces locally on an ESP32-S3.",
+      "language": "C++",
+      "tags": [
+        "IoT",
+        "ESP32",
+        "Vue"
+      ]
+    },
+    {
+      "name": "AndroidCalculator",
+      "url": "https://github.com/luaniikvi/AndroidCalculator",
+      "description": "A calculator for everyday arithmetic on Android.",
+      "language": "Java",
+      "tags": [
+        "Android",
+        "Mobile"
+      ]
+    }
+  ],
+  "links": {
+    "Facebook": "https://www.facebook.com/luaniikvi"
+  }
+}
