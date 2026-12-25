@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/maze-dark.svg"><img src="profile/cards/maze-light.svg" width="100%" alt="Pixel Harbor cat collecting GitHub contributions in a maze"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/cat-maze-dark.svg"><img src="profile/cards/cat-maze-light.svg" width="100%" alt="Pixel Harbor cat collecting GitHub contributions in a maze"></picture>
 </p>
 
 <p align="center">

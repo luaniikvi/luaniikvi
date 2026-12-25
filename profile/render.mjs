@@ -192,7 +192,7 @@ ${body}</svg>\n`
 
   row(
     await card(
-      'maze',
+      'cat-maze',
       1280,
       222,
       'Pixel Harbor cat collecting GitHub contributions in a maze',
