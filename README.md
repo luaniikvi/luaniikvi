@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/maze-dark.svg"><img src="profile/cards/maze-light.svg" width="100%" alt="Pixel Harbor cat collecting GitHub contributions in a maze"></picture>
+</p>
+
+<p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="build: turn my GitHub profile into animated SVGs — Dec 2026. feat: work on AndroidMessageApp with Java and MVVM — Dec 2026. feat: build a calculator for Android — Nov 2026. init: publish my first C++ repo, ute — Dec 2024"></picture>
 </p>
 
@@ -11,12 +15,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Commits 285, PRs 0, Issues 0, Stars 2, Repos 10"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Commits 286, PRs 0, Issues 0, Stars 2, Repos 10"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: C++ 52%, C 11%, Java 8%, Makefile 8%, HTML 6%, Other 15%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 293 2025-12-21 – 2026-12-25. Current streak 1 2026-12-25. Longest streak 9 2026-12-08 – 2026-12-16"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 294 2025-12-21 – 2026-12-25. Current streak 1 2026-12-25. Longest streak 9 2026-12-08 – 2026-12-16"></picture>
 </p>
 
 <p align="center">
