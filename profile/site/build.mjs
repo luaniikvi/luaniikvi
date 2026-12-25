@@ -31,6 +31,7 @@ const assets = {
   LOCATION: config.location,
   GSAP: await read('../../node_modules/gsap/dist/gsap.min.js'),
   SCRIPT: (await read('scene.js')) + '\n' + (await read('game.js')),
+  COUNT: String(config.projects.length).padStart(2, '0'),
   WORK: config.projects
     .map(
       (p, i) =>

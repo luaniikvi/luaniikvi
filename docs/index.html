@@ -525,7 +525,7 @@ dialog::backdrop {
 </main>
 <div class="horizon wrap"><span>01 / PIXEL HARBOR</span><button id="motion" aria-label="Pause scene">Ⅱ</button></div>
 </header>
-<section class="wrap" id="work"><h2>Selected projects <small> / 04</small></h2><a class="project" href="https://github.com/luaniikvi/AndroidMessageApp"><canvas width="32" height="32" aria-hidden="true"></canvas><div><h3>AndroidMessageApp</h3><p>An Android messaging app built with LiveData and ViewBinding.</p></div><small>Java / Android / MVVM</small><b>↗</b></a><a class="project" href="https://github.com/luaniikvi/air-quality-valuation"><canvas width="32" height="32" aria-hidden="true"></canvas><div><h3>air-quality-valuation</h3><p>A dashboard that charts air quality readings from MQTT sensors.</p></div><small>TypeScript / React / Chart.js / MQTT</small><b>↗</b></a><a class="project" href="https://github.com/luaniikvi/HTN"><canvas width="32" height="32" aria-hidden="true"></canvas><div><h3>HTN</h3><p>A smart door lock that recognizes faces locally on an ESP32-S3.</p></div><small>C++ / IoT / ESP32 / Vue</small><b>↗</b></a><a class="project" href="https://github.com/luaniikvi/AndroidCalculator"><canvas width="32" height="32" aria-hidden="true"></canvas><div><h3>AndroidCalculator</h3><p>A calculator for everyday arithmetic on Android.</p></div><small>Java / Android / Mobile</small><b>↗</b></a></section>
+<section class="wrap" id="work"><h2>Selected projects <small> / 02</small></h2><a class="project" href="https://github.com/luaniikvi/AndroidMessageApp"><canvas width="32" height="32" aria-hidden="true"></canvas><div><h3>AndroidMessageApp</h3><p>An Android messaging app built with LiveData and ViewBinding.</p></div><small>Java / Android / MVVM</small><b>↗</b></a><a class="project" href="https://github.com/luaniikvi/HTN"><canvas width="32" height="32" aria-hidden="true"></canvas><div><h3>HTN</h3><p>A smart door lock that recognizes faces locally on an ESP32-S3.</p></div><small>C++ / IoT / ESP32 / Vue</small><b>↗</b></a></section>
 <section class="wrap"><h2>Toolbox</h2><div class="stack"><span>Java</span><span>Android</span><span>Gradle</span><span>Python</span><span>C++</span><span>MQTT</span><span>MySQL</span><span>Git</span><span>TypeScript</span><span>JavaScript</span><span>React</span><span>Vue.js</span><span>Vite</span><span>Tailwind CSS</span><span>Node.js</span><span>Express</span></div></section>
 <footer class="wrap"><a href="https://www.facebook.com/luaniikvi">Facebook ↗</a><a href="https://github.com/luaniikvi">GitHub ↗</a><a href="#">Back to top ↑</a></footer>
 <dialog aria-labelledby="gameTitle">
@@ -603,17 +603,6 @@ const icons = [
     '..##..........',
   ],
   [
-    '....##........',
-    '...####...##..',
-    '..######.####.',
-    '.############.',
-    '##############',
-    '.############.',
-    '..............',
-    '..#...#...#...',
-    '.#...#...#....',
-  ],
-  [
     '....######....',
     '...##....##...',
     '...##....##...',
@@ -624,22 +613,11 @@ const icons = [
     '.#####..#####.',
     '.############.',
   ],
-  [
-    '..##########..',
-    '..#........#..',
-    '..##########..',
-    '..#..#..#..#..',
-    '..##########..',
-    '..#..#..#..#..',
-    '..##########..',
-    '..#..#..#..#..',
-    '..##########..',
-  ],
 ]
 document.querySelectorAll('.project canvas').forEach((el, i) => {
   const c = el.getContext('2d')
   c.scale(2, 2)
-  sprite(c, icons[i], 1, 4, { '#': ['#fc625a', '#419cec', '#29b99f', '#e58425'][i] })
+  sprite(c, icons[i], 1, 4, { '#': ['#fc625a', '#29b99f'][i] })
 })
 function randomSequence(seed) {
   return () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296

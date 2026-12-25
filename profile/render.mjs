@@ -425,8 +425,7 @@ ${body}</svg>\n`
       ),
     )
   }
-  row(...projects.slice(0, 2))
-  row(...projects.slice(2))
+  for (let i = 0; i < projects.length; i += 2) row(...projects.slice(i, i + 2))
   const buttons = []
   for (const [label, url] of Object.entries(config.links)) {
     if (!url) continue
@@ -473,9 +472,9 @@ const readme = rows
   )
   .join('\n\n')
 await writeFile(file('../README.md'), readme + '\n')
-// Remove obsolete generated buttons when links are renamed or removed.
+// Remove obsolete generated project and link cards.
 for (const name of await readdir(file('cards/'))) {
-  if (/^link-[a-z0-9]+-(dark|light)\.svg$/.test(name) && !readme.includes('profile/cards/' + name))
+  if (/^((?:link-[a-z0-9]+)|project-\d+)-(dark|light)\.svg$/.test(name) && !readme.includes('profile/cards/' + name))
     await unlink(file('cards/' + name))
 }
 console.log(`Rendered ${rows.flat().length} cards in two themes with ${sample ? 'sample' : 'GitHub'} data.`)

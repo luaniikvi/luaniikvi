@@ -25,12 +25,7 @@
 
 <p align="center">
 <a href="https://github.com/luaniikvi/AndroidMessageApp"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="AndroidMessageApp — An Android messaging app built with LiveData and ViewBinding. Java"></picture></a>
-<a href="https://github.com/luaniikvi/air-quality-valuation"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="air-quality-valuation — A dashboard that charts air quality readings from MQTT sensors. TypeScript"></picture></a>
-</p>
-
-<p align="center">
-<a href="https://github.com/luaniikvi/HTN"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="HTN — A smart door lock that recognizes faces locally on an ESP32-S3. C++"></picture></a>
-<a href="https://github.com/luaniikvi/AndroidCalculator"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="AndroidCalculator — A calculator for everyday arithmetic on Android. Java"></picture></a>
+<a href="https://github.com/luaniikvi/HTN"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="HTN — A smart door lock that recognizes faces locally on an ESP32-S3. C++"></picture></a>
 </p>
 
 <p align="center">
