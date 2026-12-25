@@ -15,12 +15,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Commits 287, PRs 0, Issues 0, Stars 2, Repos 10"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Commits 288, PRs 0, Issues 0, Stars 2, Repos 10"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: C++ 52%, C 11%, Java 8%, Makefile 8%, HTML 6%, Other 15%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 295 2025-12-21 – 2026-12-25. Current streak 1 2026-12-25. Longest streak 9 2026-12-08 – 2026-12-16"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 296 2025-12-21 – 2026-12-25. Current streak 1 2026-12-25. Longest streak 9 2026-12-08 – 2026-12-16"></picture>
 </p>
 
 <p align="center">
