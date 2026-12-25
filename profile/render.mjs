@@ -34,6 +34,7 @@ const each = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
 const number = (n) => n.toLocaleString('en-US')
 const fonts = new Map()
 async function embed(chars) {
+  if (!chars) return ''
   const key = [...new Set(chars)].sort().join('')
   if (!fonts.has(key)) {
     const base = file('../node_modules/@fontsource/jetbrains-mono/files/')
@@ -193,10 +194,9 @@ ${body}</svg>\n`
     await card(
       'maze',
       1280,
-      272,
+      222,
       'Pixel Harbor cat collecting GitHub contributions in a maze',
-      heading('Contribution maze', 1280, true) +
-        maze(data.calendar.weeks, levels, dark ? '#8268BC' : '#9378AA'),
+      maze(data.calendar.weeks, levels, dark ? '#8268BC' : '#9378AA'),
       null,
       true,
     ),

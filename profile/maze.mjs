@@ -4,7 +4,7 @@ export function maze(weeks, colors, wall) {
   const width = weeks.length
   const pitch = Math.floor(1200 / width)
   const left = (1280 - width * pitch) / 2
-  const top = 84
+  const top = 34
   const visited = new Map()
   const route = []
   const passages = new Set()

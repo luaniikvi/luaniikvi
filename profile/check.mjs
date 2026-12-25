@@ -15,7 +15,7 @@ for (const name of files) {
   })
   parser.write(svg).close()
   assert.match(svg, /^<svg /)
-  assert.match(svg, /data:font\/woff2;base64,/)
+  if (svg.includes('<text ')) assert.match(svg, /data:font\/woff2;base64,/)
   assert.match(svg, /prefers-reduced-motion:no-preference/)
   assert.doesNotMatch(svg, /NaN|undefined|Infinity|:hover|@import|url\((?!data:|#(?:sky|frame)\))/, name)
   assert(html.includes('profile/cards/' + name), name)
