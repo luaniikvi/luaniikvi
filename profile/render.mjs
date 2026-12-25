@@ -6,6 +6,7 @@ import subsetFont from 'subset-font'
 import { sampleData, streaks, percentages } from './metrics.mjs'
 import { lit } from './pixels.mjs'
 import { maze } from './maze.mjs'
+import { scenery, harborMotion } from './harbor.mjs'
 
 const file = (path) => new URL(path, import.meta.url)
 const config = JSON.parse(await readFile(file('config.json')))
@@ -58,18 +59,24 @@ const motion = `
 text{font-family:JBlatin,JBlatin-ext,JBvietnamese,JBcyrillic,JBgreek,monospace}
 @media (prefers-reduced-motion:no-preference){
   .a{transform-box:fill-box;transform-origin:center;animation:pop 12s var(--d) both}
-  .flight{animation:fly 3s ease-in-out infinite alternate}
-  @keyframes fly{to{transform:translate(16px,-12px)}}
+  .wave{animation:wave 6s ease-in-out var(--lag) infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes wave{0%,14%,100%{transform:none}7%{transform:translateY(-6px) scale(1.08)}}
+  .cursor{animation:blink 1.4s steps(1) infinite}
+  @keyframes blink{55%{opacity:0}}
+  .signal{animation:signal 5s ease-in-out var(--lag) infinite}
+  @keyframes signal{0%,15%,100%{opacity:1}7%{opacity:.4}}
+  .arrow{animation:arrow 4s ease-in-out infinite}
+  @keyframes arrow{0%,30%,100%{transform:none}15%{transform:translate(6px,-6px)}}
+  .rim{animation:trace 9s linear infinite}
+  @keyframes trace{to{stroke-dashoffset:-1000}}
   .flip{animation-name:flip}
   .fall{animation-name:fall}
   .line{animation-name:line;transform-origin:top}
-  .shine{animation-name:shine}
   .hot{animation-name:hot}
   @keyframes pop{0%{opacity:0;transform:scale(.4)}2%{transform:scale(1.07)}3%,100%{opacity:1;transform:none}}
   @keyframes flip{0%{opacity:0;transform:perspective(500px) rotateY(90deg)}4%,100%{opacity:1;transform:none}}
   @keyframes fall{0%{opacity:0;transform:translateY(-38px)}3%,100%{opacity:1;transform:none}}
   @keyframes line{0%{transform:scaleY(0)}12%,100%{transform:none}}
-  @keyframes shine{0%{opacity:0;transform:scale(.4)}3%,100%{opacity:1;transform:none}14%,20%{filter:brightness(1)}17%{filter:brightness(1.75)}}
   @keyframes hot{0%{opacity:0}2%,100%{opacity:1}3%{filter:brightness(1.8)}7%{filter:none}}
 }`
 const rows = []
@@ -80,6 +87,7 @@ for (const [theme, palette] of Object.entries(themes)) {
   let chars = ''
   const anim = (d, type = '') => (d == null ? '' : ` class="a ${type}" style="--d:${Math.round(d)}ms"`)
   const group = (content, d, type) => `<g${anim(d, type)}>${content}</g>`
+  const loop = (type, lag, content) => `<g class="${type}" style="--lag:${lag}ms">${content}</g>`
   const rect = (x, y, w, h, fill, r = 3, d, type) =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"${anim(d, type)}/>`
   const sq = (x, y, w, color, d, type) => rect(x, y, w, w, color, Math.min(4, w * 0.2), d, type)
@@ -98,7 +106,7 @@ for (const [theme, palette] of Object.entries(themes)) {
   async function card(id, w, h, alt, body, url, metrics = false) {
     if (metrics && sample) alt += ' (Sample data)'
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-<title>${xml(alt)}</title><style>${await embed(chars)}${motion}</style>
+<title>${xml(alt)}</title><style>${await embed(chars)}${motion}${id === 'header' ? harborMotion : ''}</style>
 <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="22" fill="${bg}" stroke="${border}" stroke-width="2"/>
 ${body}</svg>\n`
     chars = ''
@@ -129,16 +137,19 @@ ${body}</svg>\n`
   }
 
   const shades = ['#24172E', '#472341', '#77405B', '#B35367', '#F77E6A', '#FFB58D', '#FFE5BB']
-  const face = each(portraitGrid ** 2, (i) => {
+  // Animate diagonal strips instead of creating a separate animation for each pixel.
+  const strips = Array(2 * portraitGrid - 1).fill('')
+  for (let i = 0; i < portraitGrid ** 2; i++) {
     const [r, g, b, a] = portrait.subarray(i * 4, i * 4 + 4)
     const tone = Math.max(0, Math.min(6, Math.floor((0.3 * r + 0.6 * g + 0.1 * b - 18) / 24)))
     const x = i % portraitGrid,
       y = Math.floor(i / portraitGrid)
-    return sq(
+    strips[x + y] += sq(
       34 + x * portraitStep, 31 + y * portraitStep, portraitStep * 0.86,
-      a < 125 ? empty : shades[tone], (x + y) * 7,
+      a < 125 ? empty : shades[tone],
     )
-  })
+  }
+  const face = strips.map((strip, i) => group(strip, i * 7, 'hot')).join('')
   const name = config.name.normalize('NFD').replace(/\p{M}/gu, '')
   const letters = [...name].flatMap((letter) => {
     const columns = letter === 'i' ? [2] : letter === 'l' ? [1, 2, 3] : [0, 1, 2, 3, 4]
@@ -158,34 +169,38 @@ ${body}</svg>\n`
     if (!column || y < 2 || y > 8 || !lit(column.letter, column.x, y - 2)) return base
     return base + sq(left, top, step - 2.5, accent, 320 + (1150 * x) / cols, 'shine')
   })
+  const { rail, bursts } = scenery(dark, rect, each)
   const harbor = `<defs><linearGradient id="sky" x2="0" y2="1">
     <stop stop-color="${dark ? '#292058' : '#88D9FF'}"/><stop offset="1" stop-color="${dark ? '#EF7794' : '#FFCC9D'}"/>
-    </linearGradient><clipPath id="frame"><rect x="2" y="2" width="1276" height="500" rx="21"/></clipPath></defs>
+    </linearGradient><clipPath id="frame"><rect x="2" y="2" width="1276" height="534" rx="21"/></clipPath></defs>
     <g clip-path="url(#frame)">` +
-    rect(2, 2, 1276, 500, 'url(#sky)', 0) +
-    each(110, i => sq(10 + (i * 397) % 1260, 8 + (i * i * 41) % 450, i%3+2, '#FFF7CE')) +
+    rect(2, 2, 1276, 534, 'url(#sky)', 0) +
+    each(5, j => loop('lights', -j * 730, each(22, k => {
+      const i = j * 22 + k
+      return sq(10 + (i * 397) % 1260, 8 + (i * i * 41) % 450, i%3+2, '#FFF7CE')
+    }))) + bursts +
     '<circle cx="815" cy="470" r="54" fill="#FFED9D"/>' +
     each(2, j => each(52, i => {
       const x = i * 25 + j * 10 - 12
       const h = Math.round((1 + Math.sin(i * 74 + j)) * (12 + 21 * Math.abs(x - 815)/815)) + 30 - j * 18
       return rect(x, 505-h, 27, h, j ? '#241F48' : '#724777', 0) +
         each(Math.floor(h/10), k => rect(x + 3 + k%3 * 7, 510-h+k*9, 4, 4, k%2 ? '#FFC26D' : '#8FD6FF', 0))
-    })) + '</g>'
+    })) + rail + '</g>'
   row(
     await card(
       'header',
       1280,
-      504,
+      538,
       [config.name, config.role, config.location, 'Open interactive profile'].join(' • '),
       harbor + rect(24,21,379,379,'#FFF3D8',6) + face +
         rect(425,26,822,222,bg,12) +
-        grid +
+        `<g style="--flash:${dark ? '#FFFFEE' : '#EA4662'}">${grid}</g>` +
         txt(435, 307, config.role + '  /  ' + config.location, 36, dark ? '#FFF7DF' : '#211836') +
         '<g class="flight">' +
         rect(435,340,314,64,'#211836',8) + rect(435,333,314,64,'#FFD65B',8) +
         '<path fill="#211836" d="M462 350h25v25h-5v-16l-19 19-4-4 19-19h-16Z"/>' +
         txt(503,375,'Open profile',30,'#211836') + '</g>' +
-        txt(1225,374,'♥ ♥ ♥',43,'#A11C4B','end'),
+        each(3, i => loop('heart', 220 * i, txt(1125 + i * 50,374,'♥',43,'#A11C4B','end'))),
       'https://' + config.username + '.github.io/' + config.username + '/',
     ),
   )
@@ -211,7 +226,8 @@ ${body}</svg>\n`
           txt(86, y, hash, 23, accent) +
           (i ? '' : txt(204, y, '(HEAD -> main)', 21, accent)) +
           txt(i ? 204 : 399, y, msg, 23, ink, 'start', i ? 835 : 640) +
-          txt(1240, y, date, 21, muted, 'end', 180),
+          txt(1240, y, date, 21, muted, 'end', 180) +
+          (i ? '' : '<g class="cursor">' + rect(1080, y - 20, 10, 23, accent, 1) + '</g>'),
         i * 360,
       )
     })
@@ -239,7 +255,7 @@ ${body}</svg>\n`
               y = 86 + Math.floor(i / 8) * 152
             return group(
               rect(x, y, 139, 139, empty, 14) +
-                logo(name, x + 42, y + 22, 55) +
+                loop('wave', 1650 + i * 120, logo(name, x + 42, y + 22, 55)) +
                 txt(x + 69.5, y + 114, name, 20, ink, 'middle', 126),
               i * 98,
               'flip',
@@ -263,7 +279,7 @@ ${body}</svg>\n`
         count = Math.ceil((10 * Math.log1p(n)) / max)
       return (
         txt(x, 348, label, 22, muted, 'middle') +
-        each(count * 4, (j) =>
+        each(count * 4, (j) => loop('signal', 1800 + i * 140 + Math.floor(j / 4) * 90,
           sq(
             x - 37 + (j % 4) * 19,
             289 - Math.floor(j / 4) * 19,
@@ -272,7 +288,7 @@ ${body}</svg>\n`
             i * 110 + j * 23,
             'fall',
           ),
-        ) +
+        )) +
         group(txt(x, 295 - count * 19, number(n), 26, ink, 'middle', 108), i * 110 + count * 92)
       )
     })
@@ -308,7 +324,10 @@ ${body}</svg>\n`
     384,
     'Languages: ' + (parts.map((p) => p.name + ' ' + p.count + '%').join(', ') || 'No data'),
     heading('Languages', 630, true) +
-      each(100, (i) => sq(38 + (i % 10) * 25, 96 + Math.floor(i / 10) * 25, 21, cells[i] ?? empty, i * 15)) +
+      each(10, x => loop('signal', 1700 + x * 95, each(10, y => {
+        const i = x + y * 10
+        return sq(38 + x * 25, 96 + y * 25, 21, cells[i] ?? empty, i * 15)
+      }))) +
       (legend || txt(323, 226, 'No language data', 21, muted)),
     null,
     true,
@@ -383,7 +402,7 @@ ${body}</svg>\n`
         each(5, (i) => sq(94 + i * 21, 283, 16, levels[i])) +
         txt(208, 297, 'More', 17, muted) +
         txt(935, 297, 'Longest streak', 18, muted, 'end') +
-        sq(748, 283, 16, accent),
+        loop('wave', 0, sq(748, 283, 16, accent)),
       null,
       true,
     ),
@@ -397,7 +416,7 @@ ${body}</svg>\n`
       90,
       'Selected projects',
       heading('Selected projects') +
-        each(12, (i) => sq(948 + i * 25, 35, 20, levels[Math.floor(i / 3) + 1], i * 110)),
+        each(12, (i) => loop('wave', i * 110, sq(948 + i * 25, 35, 20, levels[Math.floor(i / 3) + 1]))),
     ),
   )
   const projects = []
@@ -431,7 +450,8 @@ ${body}</svg>\n`
           sq(37 + (j % 2) * 15, 36 + Math.floor(j / 2) * 15, 12, levels[((i + j) % 4) + 1], j * 115),
         ) +
           txt(82, 60, p.name, 29, ink, 'start', 470) +
-          `<path d="M568 60l23-23m-20 0h20v20" fill="none" stroke="${accent}" stroke-width="4"/>` +
+          `<rect class="rim" x="3" y="3" width="624" height="252" rx="20" fill="none" stroke="${accent}" opacity=".8" stroke-width="3" pathLength="1000" stroke-dasharray="65 435"/>` +
+          `<path class="arrow" d="M568 60l23-23m-20 0h20v20" fill="none" stroke="${accent}" stroke-width="4"/>` +
           lines.map((line, j) => txt(38, 104 + j * 30, line, 22, muted, 'start', 554)).join('') +
           sq(38, 201, 17, red, 520) +
           txt(67, 218, p.language, 20, ink, 'start', langWidth) +
@@ -466,7 +486,7 @@ ${body}</svg>\n`
         each(
           25,
           (i) =>
-            sq(363 + i * 22, 43, 18, empty) + sq(363 + i * 22, 43, 18, levels[1 + Math.floor(i / 7)], i * 62),
+            sq(363 + i * 22, 43, 18, empty) + loop('signal', i * 62, sq(363 + i * 22, 43, 18, levels[1 + Math.floor(i / 7)], i * 62)),
         ) +
         group(txt(1240, 61, 'Everything up-to-date', 23, accent, 'end'), 1660),
     ),
