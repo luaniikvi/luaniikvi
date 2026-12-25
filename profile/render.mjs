@@ -5,6 +5,7 @@ import * as icons from 'simple-icons'
 import subsetFont from 'subset-font'
 import { sampleData, streaks, percentages } from './metrics.mjs'
 import { lit } from './pixels.mjs'
+import { maze } from './maze.mjs'
 
 const file = (path) => new URL(path, import.meta.url)
 const config = JSON.parse(await readFile(file('config.json')))
@@ -185,6 +186,19 @@ ${body}</svg>\n`
         txt(503,375,'Open profile + play',30,'#211836') + '</g>' +
         txt(1225,374,'♥ ♥ ♥',43,'#A11C4B','end'),
       'https://' + config.username + '.github.io/' + config.username + '/',
+    ),
+  )
+
+  row(
+    await card(
+      'maze',
+      1280,
+      272,
+      'Pixel Harbor cat collecting GitHub contributions in a maze',
+      heading('Contribution maze', 1280, true) +
+        maze(data.calendar.weeks, levels, dark ? '#8268BC' : '#9378AA'),
+      null,
+      true,
     ),
   )
 
