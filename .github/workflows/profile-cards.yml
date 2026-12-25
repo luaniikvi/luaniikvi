@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - 'my-avatar.svg'
       - 'profile/**'
       - '!profile/cards/**'
 permissions:
