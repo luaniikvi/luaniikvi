@@ -15,9 +15,11 @@ const cached = await readFile(file('data/github.json'), 'utf8')
   })
 const sample = cached?.username !== config.username
 const data = sample ? sampleData() : cached
+const portraitGrid = 72
+const portraitStep = 360 / portraitGrid
 const portrait = await sharp(await readFile(file(config.photo)))
   .rotate()
-  .resize(40, 40, { fit: 'cover' })
+  .resize(portraitGrid, portraitGrid, { fit: 'cover' })
   .sharpen({ sigma: 1, m1: 1.4, m2: 1.6 })
   .toColourspace('srgb')
   .ensureAlpha()
@@ -125,12 +127,15 @@ ${body}</svg>\n`
   const shades = dark
     ? ['#400B10', '#701017', '#A21118', red, accent, '#FF938B', '#FFCEC2']
     : ['#40070A', '#73080D', accent, red, '#F45F58', mid, low]
-  const face = each(1600, (i) => {
+  const face = each(portraitGrid ** 2, (i) => {
     const [r, g, b, a] = portrait.subarray(i * 4, i * 4 + 4)
     const tone = Math.max(0, Math.min(6, Math.floor((0.3 * r + 0.6 * g + 0.1 * b - 18) / 24)))
-    const x = i % 40,
-      y = Math.floor(i / 40)
-    return sq(34 + x * 9, 31 + y * 9, 7.8, a < 125 ? empty : shades[tone], (x + y) * 13)
+    const x = i % portraitGrid,
+      y = Math.floor(i / portraitGrid)
+    return sq(
+      34 + x * portraitStep, 31 + y * portraitStep, portraitStep * 0.86,
+      a < 125 ? empty : shades[tone], (x + y) * 7,
+    )
   })
   const name = config.name.normalize('NFD').replace(/\p{M}/gu, '')
   const letters = [...name].flatMap((letter) => {
