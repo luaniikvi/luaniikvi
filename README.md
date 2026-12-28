@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 351 2025-12-28 – 2026-12-27. Current streak 0 —. Longest streak 9 2026-12-08 – 2026-12-16"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 351 2025-12-28 – 2026-12-28. Current streak 0 —. Longest streak 9 2026-12-08 – 2026-12-16"></picture>
 </p>
 
 <p align="center">
